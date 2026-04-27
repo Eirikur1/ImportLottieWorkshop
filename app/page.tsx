@@ -12,7 +12,6 @@ export default function Home() {
         <span
           className={`${comradeBold.className} text-5xl text-(--color-blue) sm:text-7xl md:text-8xl`}
         >
-          {/* STUDENT STEP 4: Change this title to your name or project name. */}
           Lottie Workshop
         </span>
       </div>
@@ -25,7 +24,7 @@ export default function Home() {
             className="text-base text-(--color-muted) sm:text-lg"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            {/* STUDENT STEP 5: Change this caption to describe your animation. */}
+            {/* Change this caption to describe your animation. */}
             Drop in your animation - this is your canvas.
           </p>
         </div>
