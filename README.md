@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lottie Workshop
 
-## Getting Started
+This is a tiny starter project for a workshop where you create a Lottie animation, drop it into a Next.js page, and customize the page around it.
 
-First, run the development server:
+## What Students Will Change
+
+- `assets/lottie/hero.json` is the animation file. Replace it with your own exported Lottie JSON.
+- `components/LottieHero.tsx` controls how the animation plays, loops, and sizes on the page.
+- `app/page.tsx` controls the visible page text.
+- `app/globals.css` controls the workshop colors.
+- `app/layout.tsx` controls the browser tab title and description.
+
+## 1. Set Up The Project
+
+Clone or download the project, then open the folder in Cursor or VS Code.
+
+Install the project once:
+
+```bash
+npm install
+```
+
+Start the local website:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 2. Add Your Lottie Animation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Export your animation as a `.json` Lottie file.
 
-## Learn More
+The easiest path is to keep the same filename:
 
-To learn more about Next.js, take a look at the following resources:
+1. Find your exported Lottie JSON file.
+2. Rename it to `hero.json`.
+3. Replace the existing file at `assets/lottie/hero.json`.
+4. Save the file and check the browser. The page should update automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If you want to use a different filename, put the file in `assets/lottie/` and update this import in `components/LottieHero.tsx`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```tsx
+import animationData from "@/assets/lottie/hero.json";
+```
 
-## Deploy on Vercel
+For example, if your file is called `robot.json`, change it to:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```tsx
+import animationData from "@/assets/lottie/robot.json";
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 3. Customize The Page
+
+Open `components/LottieHero.tsx` and look for the `STUDENT STEP` comments.
+
+Common changes:
+
+- Change the animation size by editing the `width` and `height` values.
+- Change `loop` to `loop={false}` if the animation should play once.
+- Change the project title and caption in `app/page.tsx`.
+- Change the background and text colors in `app/globals.css`.
+- Change the browser tab title in `app/layout.tsx`.
+
+## Troubleshooting
+
+- If the page says it cannot find your file, check that the filename in `components/LottieHero.tsx` exactly matches the file in `assets/lottie/`.
+- If the animation does not appear, make sure your exported file is valid Lottie JSON, not a zipped file or an image file.
+- If the animation is cropped, increase the `width` and `height` values in `components/LottieHero.tsx`.
+- If the browser does not update, stop the dev server with `Ctrl+C`, then run `npm run dev` again.
+
+## Workshop Goal
+
+By the end, you should have your own Lottie animation running on a page that you customized yourself.
